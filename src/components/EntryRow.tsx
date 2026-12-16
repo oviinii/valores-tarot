@@ -64,6 +64,7 @@ export function EntryRow({ entry }: { entry: { id: string; value: number; type: 
             <option value="3">S3</option>
             <option value="4">S4</option>
             <option value="5">S5</option>
+            <option value="6">S6</option>
           </select>
         </div>
       </div>

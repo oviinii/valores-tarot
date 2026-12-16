@@ -36,7 +36,7 @@ export function calcPessoas(entries: { value: number }[]): number {
 }
 
 export function calcTotaisPorSemana(entries: { week: number; value: number }[]) {
-  const porSemana: Record<number, number> = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+  const porSemana: Record<number, number> = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 };
   let totalMes = 0;
   for (const e of entries) {
     if (porSemana[e.week] !== undefined) porSemana[e.week] += e.value;

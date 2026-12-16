@@ -134,7 +134,7 @@ export default async function Dashboard() {
         {months.map((m) => {
           const { porSemana, totalMes, pessoas } = calcTotaisPorSemana(m.entries);
           const maxSemana = Math.max(1, ...Object.values(porSemana));
-          const entradasPorSemana: Record<number, typeof m.entries> = { 1: [], 2: [], 3: [], 4: [], 5: [] };
+          const entradasPorSemana: Record<number, typeof m.entries> = { 1: [], 2: [], 3: [], 4: [], 5: [], 6: [] };
           for (const e of m.entries) entradasPorSemana[e.week]?.push(e);
           entradasPorSemana[1].sort((a, b) => b.value - a.value);
 
@@ -162,7 +162,7 @@ export default async function Dashboard() {
                 </div>
                 <div className="flex items-center gap-2">
                   <div className="hidden lg:flex items-center gap-1.5 text-xs">
-                    {[1, 2, 3, 4, 5].map((s) => {
+                    {[1, 2, 3, 4, 5, 6].map((s) => {
                       const v = porSemana[s] || 0;
                       const pct = Math.round((v / maxSemana) * 100);
                       return (
@@ -183,8 +183,8 @@ export default async function Dashboard() {
               </div>
 
               {/* semanas */}
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 divide-y lg:divide-y-0 lg:divide-x divide-white/[0.06]">
-                {[1, 2, 3, 4, 5].map((sem) => {
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 divide-y lg:divide-y-0 lg:divide-x divide-white/[0.06]">
+                {[1, 2, 3, 4, 5, 6].map((sem) => {
                   const lista = entradasPorSemana[sem] || [];
                   const totalSem = porSemana[sem] || 0;
                   return (
@@ -220,7 +220,7 @@ export default async function Dashboard() {
 
               <div className="px-4 lg:px-6 py-3 bg-zinc-950 border-t border-white/[0.06] flex flex-wrap gap-3 text-xs items-center">
                 <span className="text-zinc-500 font-semibold">Resumo:</span>
-                {[1, 2, 3, 4, 5].map((s) => (
+                {[1, 2, 3, 4, 5, 6].map((s) => (
                   <span key={s} className="border border-white/10 rounded-full px-2.5 py-1 bg-white/[0.02]">
                     S{s} <b className="text-white">{formatBRL(porSemana[s] || 0)}</b>
                   </span>

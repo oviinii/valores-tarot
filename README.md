@@ -7,7 +7,7 @@ Replica da planilha **Lives R$** (11 abas) em sistema com login.
 - Tailwind 4
 - Prisma 6 + **Postgres** (Neon)
 - NextAuth v5 (credentials, bcryptjs, sessão JWT)
-- Cálculos: `SUM` por semana, `SUM` total mês, pessoas atendidas (12/13/15/20×1, 22/24/25/30×2, 32/33/35/40×3, 42×4, 52/53/55×5, demais×1) e ticket médio
+- Cálculos: `SUM` por semana (1 a 6), `SUM` total mês, pessoas atendidas (12/13/15/20×1, 22/24/25/30×2, 32/33/35/40×3, 42×4, 52/53/55×5, demais×1) e ticket médio
 
 ## Rodar local
 ```bash
@@ -40,7 +40,15 @@ python3 scripts/export-sqlite.py /tmp/prod.db /tmp/dump.json
 TARGET_DATABASE_URL="postgresql://...url direta..." npx tsx scripts/import-postgres.ts /tmp/dump.json
 ```
 
-## Importar planilha existente
+## Importar planilha de 14 abas (atual)
+Baixe a planilha como XLSX e rode (substitui os meses do usuário):
+```bash
+TARGET_DATABASE_URL="postgresql://...url direta..." npx tsx scripts/import-sheet.ts /tmp/sheet.xlsx vinicius9141@gmail.com
+# use --dry-run para conferir os totais antes
+```
+Mapeamento: Página1 = nov/2025 ... Página14 = dez/2026. Inclui Semana 6.
+
+## Importar planilha antiga (11 abas)
 1. Crie conta em `/register` com seu email
 2. Baixe `full.xlsx` da planilha
 3. Rode:

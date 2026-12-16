@@ -29,7 +29,7 @@ export async function addEntry(formData: FormData) {
 
   const m = await prisma.month.findFirst({ where: { id: monthId, userId } });
   if (!m) throw new Error("Mês não encontrado");
-  if (!week || week < 1 || week > 5) throw new Error("Semana 1-5");
+  if (!week || week < 1 || week > 6) throw new Error("Semana 1-6");
   if (!value || value <= 0) throw new Error("Valor inválido");
 
   await prisma.entry.create({ data: { monthId, week, value, type, note } });
@@ -53,7 +53,7 @@ export async function updateEntry(formData: FormData) {
   const note = String(formData.get("note") || "").trim() || null;
 
   if (!value || value <= 0) throw new Error("Valor inválido");
-  if (!week || week < 1 || week > 5) throw new Error("Semana inválida");
+  if (!week || week < 1 || week > 6) throw new Error("Semana inválida");
 
   const entry = await prisma.entry.findUnique({ where: { id: entryId }, include: { month: true } });
   if (!entry || entry.month.userId !== userId) throw new Error("Não autorizado");
