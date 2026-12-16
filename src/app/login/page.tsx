@@ -2,7 +2,8 @@ import { auth } from "@/auth";
 import { redirect } from "next/navigation";
 import { loginAction } from "@/app/actions";
 
-export default async function LoginPage() {
+export default async function LoginPage({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
+  const { error } = await searchParams;
   const session = await auth();
   if (session?.user) redirect("/dashboard");
 
@@ -57,6 +58,11 @@ export default async function LoginPage() {
           <div>
             <h2 className="text-3xl font-black tracking-tight">Bem-vinda de volta</h2>
             <p className="text-sm text-zinc-400 mt-2">Entre com seu email e senha para ver seus meses.</p>
+            {error === "invalid" && (
+              <p className="mt-3 rounded-xl border border-red-500/20 bg-red-500/10 px-3 py-2 text-sm font-semibold text-red-300">
+                Email ou senha incorretos. Tente novamente.
+              </p>
+            )}
           </div>
 
           <div className="space-y-4">

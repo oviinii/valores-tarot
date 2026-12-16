@@ -31,7 +31,7 @@ export async function loginAction(formData: FormData): Promise<void> {
     await signIn("credentials", { email, password, redirectTo: "/dashboard" });
   } catch (e) {
     if (e instanceof AuthError) {
-      throw new Error("Credenciais inválidas");
+      redirect("/login?error=invalid");
     }
     throw e;
   }
