@@ -1,13 +1,19 @@
 # Valores Tarot — Sistema (Postgres + Vercel)
 
-Replica da planilha **Lives R$** (11 abas) em sistema com login.
+Sistema de gestão financeira para casas de tarot: substitui a planilha **Lives R$** (11 abas) por um app com login, onde cada pessoa registra atendimentos e o sistema calcula automaticamente os valores por semana, o total do mês, pessoas atendidas, ticket médio e feitiços.
+
+**Ao vivo:** https://valores-tarot.vercel.app
+
+## O que ele calcula
+- `SUM` por semana (1 a 6) e `SUM` total do mês
+- Pessoas atendidas por faixa de valor (12/13/15/20×1, 22/24/25/30×2, 32/33/35/40×3, 42×4, 52/53/55×5, demais×1)
+- Ticket médio
 
 ## Stack
 - Next.js 16 (App Router, Turbopack)
 - Tailwind 4
 - Prisma 6 + **Postgres** (Neon)
 - NextAuth v5 (credentials, bcryptjs, sessão JWT)
-- Cálculos: `SUM` por semana (1 a 6), `SUM` total mês, pessoas atendidas (12/13/15/20×1, 22/24/25/30×2, 32/33/35/40×3, 42×4, 52/53/55×5, demais×1) e ticket médio
 
 ## Rodar local
 ```bash
