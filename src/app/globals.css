@@ -1,17 +1,31 @@
 @import "tailwindcss";
 
 :root {
+  color-scheme: dark;
   --background: #0a0a0f;
   --foreground: #fafaf9;
-  --card: #18181b;
+  --card: #131318;
+  --card-2: #1a1a21;
+  --line: rgba(255, 255, 255, 0.07);
   --muted: #a1a1aa;
+  --gold: #fbbf24;
+  --mystic: #a855f7;
+  --rose: #ec4899;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-2: var(--card-2);
+  --color-line: var(--line);
+  --color-muted: var(--muted);
+  --color-gold: var(--gold);
+  --color-mystic: var(--mystic);
+  --color-rose: var(--rose);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-cinzel);
 }
 
 * { scrollbar-width: thin; scrollbar-color: #3f3f46 transparent; }
@@ -19,15 +33,26 @@
 ::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 999px; }
 ::-webkit-scrollbar-track { background: transparent; }
 
+::selection { background: rgba(251, 191, 36, 0.25); }
+
 body {
-  background: #0a0a0f;
+  background: var(--background);
   color: var(--foreground);
   font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
-/* tarot glow */
-.glow-gold { box-shadow: 0 0 40px rgba(251, 191, 36, 0.15), 0 0 80px rgba(168, 85, 247, 0.1); }
-.text-gradient { background: linear-gradient(135deg, #fbbf24 0%, #a855f7 50%, #ec4899 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-.bg-gradient-tarot { background: linear-gradient(135deg, #1a0a2e 0%, #2d1b4e 25%, #4a1a3d 50%, #1a1a2e 100%); }
-.bg-card-gradient { background: linear-gradient(135deg, rgba(24,24,27,0.9) 0%, rgba(39,39,42,0.6) 100%); backdrop-filter: blur(12px); }
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

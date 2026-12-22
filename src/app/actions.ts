@@ -1,7 +1,7 @@
 "use server";
 import { prisma } from "@/lib/prisma";
 import bcrypt from "bcryptjs";
-import { signIn } from "@/auth";
+import { signIn, signOut } from "@/auth";
 import { AuthError } from "next-auth";
 import { redirect } from "next/navigation";
 
@@ -22,6 +22,10 @@ export async function registerAction(formData: FormData): Promise<void> {
     await signIn("credentials", { email, password, redirect: false });
   } catch {}
   redirect("/dashboard");
+}
+
+export async function logoutAction(): Promise<void> {
+  await signOut({ redirectTo: "/login" });
 }
 
 export async function loginAction(formData: FormData): Promise<void> {
